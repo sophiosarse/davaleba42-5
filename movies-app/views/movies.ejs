@@ -1,0 +1,34 @@
+<%- include('partials/navbar') %>
+
+<h1 style="text-align: center; margin-top: 20px;">ფილმები</h1>
+
+<div class="cards" style="
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+">
+    <% movies.forEach(movie => { %>
+        <div class="card" style="
+        background-color: white;
+        width: 250px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        overflow: hidden;
+    ">
+            <img src="<%= movie.image %>" alt="<%= movie.name %>" style="width: 100%; height: 150px; object-fit: cover;">
+            <div class="card-body" style="padding: 15px;">
+                <h3 style="margin: 0 0 10px;">
+                    <%= movie.name %>
+                    <% if (movie.rating > 8.0) { %> ⭐ <% } %>
+                </h3>
+                <p><strong>ჟანრი:</strong> <%= movie.genre %></p>
+                <p><strong>წელი:</strong> <%= movie.year %></p>
+                <p><strong>IMDB რეიტინგი:</strong> <%= movie.rating %></p>
+            </div>
+        </div>
+    <% }) %>
+</div>
+
+<%- include('partials/footer') %>
